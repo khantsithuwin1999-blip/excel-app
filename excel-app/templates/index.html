@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="my">
+<head>
+<meta charset="UTF-8">
+<title>Excel Formatter</title>
+<style>
+    body {
+        margin: 0;
+        font-family: 'Segoe UI', 'Pyidaungsu', sans-serif;
+        background: radial-gradient(circle at top left, #1a1a2e, #16213e);
+        height: 100vh;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        color: #ffffff;
+    }
+
+    .card {
+        background: rgba(255, 255, 255, 0.03);
+        backdrop-filter: blur(15px);
+        border: 1px solid rgba(255, 255, 255, 0.1);
+        padding: 40px;
+        border-radius: 25px;
+        width: 380px;
+        box-shadow: 0 15px 35px rgba(0,0,0,0.4);
+        text-align: center;
+        transition: transform 0.3s ease;
+    }
+
+    h2 {
+        margin-bottom: 15px;
+        font-weight: 600;
+        letter-spacing: 0.5px;
+    }
+
+    p {
+        color: #b0b0b0;
+        font-size: 0.9em;
+        margin-bottom: 30px;
+    }
+
+    .upload-box {
+        display: block;
+        border: 2px dashed #44475a;
+        padding: 30px;
+        border-radius: 15px;
+        cursor: pointer;
+        transition: 0.4s;
+        color: #707070;
+    }
+
+    .upload-box:hover {
+        border-color: #6272a4;
+        background: rgba(98, 114, 164, 0.1);
+        color: #ffffff;
+    }
+
+    input[type=file] {
+        display: none;
+    }
+
+    .btn {
+        margin-top: 25px;
+        background: linear-gradient(90deg, #6272a4, #4a90e2);
+        color: white;
+        padding: 15px;
+        border: none;
+        border-radius: 12px;
+        width: 100%;
+        cursor: pointer;
+        font-weight: bold;
+        transition: transform 0.2s, box-shadow 0.2s;
+    }
+
+    .btn:hover {
+        transform: translateY(-2px);
+        box-shadow: 0 5px 15px rgba(74, 144, 226, 0.4);
+    }
+
+    .file-name {
+        margin-top: 15px;
+        font-size: 13px;
+        color: #50fa7b;
+    }
+</style>
+</head>
+<body>
+
+<div class="card">
+    <h2>📊 Excel Formatter</h2>
+    <p>Excel ဖိုင်တင်ပြီး Auto Format ပြုလုပ်နိုင်သည်</p>
+
+   <form action="https://YOUR-RENDER-URL.onrender.com/upload" method="POST" enctype="multipart/form-data">
+        <label class="upload-box" id="dropArea">
+            ဖိုင်ရွေးရန် နှိပ်ပါ
+            <input type="file" name="excel" id="fileInput" required>
+        </label>
+
+        <div class="file-name" id="fileName"></div>
+
+        <button class="btn" type="submit">✔ စစ်ဆေးပြီး ပြုပြင်မည်</button>
+    </form>
+</div>
+
+<script>
+    document.getElementById('fileInput').addEventListener('change', function(){
+        if(this.files.length > 0){
+            document.getElementById('fileName').innerText = "Selected: " + this.files[0].name;
+        }
+    });
+</script>
+
+</body>
+</html>
